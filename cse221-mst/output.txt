@@ -1,0 +1,37 @@
+|V| = 8, |E| = 15, total cost of all links = 161 k EUR
+
+DFS spanning tree : DC-ADM(9), ADM-ENG(10), ENG-SCI(5), SCI-DOR(15), DOR-SPO(4), SPO-STU(9), STU-LIB(6) | cost 58 | valid True
+
+Kruskal trace (edge, accepted?):
+   1. DOR-SPO ( 4)  ACCEPT
+   2. ENG-SCI ( 5)  ACCEPT
+   3. LIB-STU ( 6)  ACCEPT
+   4. LIB-ADM ( 7)  ACCEPT
+   5. STU-DOR ( 8)  ACCEPT
+   6. DC-ADM ( 9)  ACCEPT
+   7. STU-SPO ( 9)  reject (cycle)
+   8. ADM-ENG (10)  ACCEPT
+Kruskal MST       : DOR-SPO(4), ENG-SCI(5), LIB-STU(6), LIB-ADM(7), STU-DOR(8), DC-ADM(9), ADM-ENG(10) | cost 49
+
+Prim trace from DC:
+  1. add ADM via DC-ADM (9)
+  2. add LIB via ADM-LIB (7)
+  3. add STU via LIB-STU (6)
+  4. add DOR via STU-DOR (8)
+  5. add SPO via DOR-SPO (4)
+  6. add ENG via ADM-ENG (10)
+  7. add SCI via ENG-SCI (5)
+Prim MST          : DC-ADM(9), ADM-LIB(7), LIB-STU(6), STU-DOR(8), DOR-SPO(4), ADM-ENG(10), ENG-SCI(5) | cost 49
+
+Exhaustive search : 1872 spanning trees, min 49, max 102, #minimum trees = 1
+
+Star from DC      : DC-LIB(12), DC-ADM(9), DC-ENG(14), DC-STU(18) | cost 53 | connects all? False
+Shortest-path tree: DC-LIB(12), DC-ADM(9), DC-ENG(14), ENG-SCI(5), DC-STU(18), STU-DOR(8), STU-SPO(9) | cost 75 | valid True
+  path cost DC->v in SPT: {'DC': 0, 'LIB': 12, 'ADM': 9, 'ENG': 14, 'STU': 18, 'SCI': 19, 'SPO': 27, 'DOR': 26}
+  path cost DC->v in MST: {'DC': 0, 'LIB': 16, 'ADM': 9, 'ENG': 19, 'SCI': 24, 'STU': 22, 'DOR': 30, 'SPO': 34}
+  DFS: build 58, worst DC path 58, mean DC path 34.9
+  MST: build 49, worst DC path 34, mean DC path 22.0
+  SPT: build 75, worst DC path 27, mean DC path 17.9
+MST + redundancy  : add STU-SPO(9) | cost 58 | cycle protects DOR-SPO(4), STU-DOR(8), STU-SPO(9)
+Full mesh         : cost 161
+Worst spanning tree cost: 102
